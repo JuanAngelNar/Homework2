@@ -4,69 +4,69 @@
 
 using namespace std;
 
-// =========================
-// main - Simple menu
-// =========================
 int main() {
     Library library;
 
-    // Preload some sample data
-    library.addBook(Book("Clean Code", "Robert C. Martin", "1111", 2008));
-    library.addBook(Book("The Pragmatic Programmer", "Andrew Hunt", "2222", 1999));
-    library.addBook(Book("Design Patterns", "Gamma et al.", "3333", 1994));
+    // Datos de prueba
+    library.addBook(Book("C++ Basico", "Juan Perez", "123", 2020));
+    library.addBook(Book("Mate 1", "Newton", "456", 1700));
+    
+    // Agrego unos CDs
+    library.addCD(CD("Musica Pop", "Shakira", "CD1", 12));
+    library.addCD(CD("Rock", "Queen", "CD2", 15));
 
-    library.addMember(Member("Alice", "M01", 3));
-    library.addMember(Member("Bob", "M02", 5));
+    library.addMember(Member("Pepe", "M1", 2));
+    library.addMember(Member("Ana", "M2", 2));
 
-    int option;
-    do {
-        cout << "===== Library Menu =====" << endl;
-        cout << "1. List books" << endl;
-        cout << "2. List members" << endl;
-        cout << "3. List all loans" << endl;
-        cout << "4. List active loans" << endl;
-        cout << "5. Borrow a book" << endl;
-        cout << "6. Return a book" << endl;
-        cout << "0. Exit" << endl;
-        cout << "Select option: ";
-        cin >> option;
+    int op = -1;
+    while (op != 0) {
+        cout << "\n1. Ver Libros\n2. Ver Miembros\n3. Ver Prestamos\n4. Prestar Libro\n5. Devolver Libro\n";
+        cout << "6. Ver CDs\n7. Prestar CD\n";
+        cout << "8. Borrar Libro\n9. Borrar Miembro\n10. Buscar Libro\n0. Salir\n";
+        cout << "Opcion: ";
+        cin >> op;
 
-        if (option == 1) {
-            library.listBooks();
-        }
-        else if (option == 2) {
-            library.listMembers();
-        }
-        else if (option == 3) {
-            library.listLoans(false);
-        }
-        else if (option == 4) {
-            library.listLoans(true);
-        }
-        else if (option == 5) {
-            string memberId, isbn, date;
-            cout << "Member ID: ";
-            cin >> memberId;
-            cout << "Book ISBN: ";
-            cin >> isbn;
-            cout << "Borrow date (YYYY-MM-DD): ";
-            cin >> date;
-            library.borrowBook(memberId, isbn, date);
-            cout << endl;
-        }
-        else if (option == 6) {
-            string memberId, isbn, date;
-            cout << "Member ID: ";
-            cin >> memberId;
-            cout << "Book ISBN: ";
-            cin >> isbn;
-            cout << "Return date (YYYY-MM-DD): ";
-            cin >> date;
-            library.returnBook(memberId, isbn, date);
-            cout << endl;
-        }
-    } while (option != 0);
+        string m, i, d;
 
-    cout << "Goodbye!" << endl;
+        if (op == 1) library.listBooks();
+        else if (op == 2) library.listMembers();
+        else if (op == 3) library.listLoans(true);
+        else if (op == 4) {
+            cout << "Miembro ID: "; cin >> m;
+            cout << "ISBN: "; cin >> i;
+            cout << "Fecha: "; cin >> d;
+            library.borrowBook(m, i, d);
+        }
+        else if (op == 5) {
+            cout << "Miembro ID: "; cin >> m;
+            cout << "ISBN: "; cin >> i;
+            cout << "Fecha: "; cin >> d;
+            library.returnBook(m, i, d);
+        }
+        else if (op == 6) {
+            library.listCDs();
+        }
+        else if (op == 7) {
+            cout << "Miembro ID: "; cin >> m;
+            cout << "CD ID: "; cin >> i;
+            cout << "Fecha: "; cin >> d;
+            library.borrowCD(m, i, d);
+        }
+        else if (op == 8) {
+            cout << "ISBN a borrar: "; cin >> i;
+            library.removeBook(i);
+        }
+        else if (op == 9) {
+            cout << "ID Miembro a borrar: "; cin >> m;
+            library.removeMember(m);
+        }
+        else if (op == 10) {
+            cout << "Escribe Titulo o ISBN: "; 
+            cin.ignore(); 
+            getline(cin, i); 
+            library.searchBook(i);
+        }
+    }
+
     return 0;
 }
